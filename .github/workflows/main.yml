@@ -1,0 +1,56 @@
+name: Flutter CI/CD
+
+on:
+  push:
+    - main
+    - features/heb-test
+    - bugs/fix_bugs_pokemon
+  pull_request:
+    - main
+    - features/heb-test
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout del código
+      - name: Checkout source
+        uses: actions/checkout@v3
+
+      # 2. Instalar Flutter
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.7'
+
+      # 3. Instalar dependencias
+      - name: Install dependencies
+        run: flutter pub get
+
+      # 4. Ejecutar tests
+      - name: Run tests
+        run: flutter test
+
+      # 5. Build APK
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      # 6. Build iOS (requiere macOS runner)
+      - name: Build iOS IPA
+        if: runner.os == 'macOS'
+        run: flutter build ios --release --no-codesign
+
+      # 7. Subir artefactos
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload iOS artifact
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-release-ipa
+          path: build/ios/ipa
