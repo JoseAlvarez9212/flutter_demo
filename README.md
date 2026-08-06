@@ -5,7 +5,27 @@ Built with **Clean Architecture + BLoC + getIt**.
 
 ---
 
-## 🚀 Features
+## Quick Start
+
+### 1. Install Dependencies
+```bash
+flutter pub get
+```
+
+### 2. Generate Code
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+### 3. Run the App
+```bash
+# Development environment (default)
+flutter run
+```
+
+---
+
+## Features
 - [Pokémon list](ca://s?q=Pokemon_list) with infinite scroll.
 - [Search bar](ca://s?q=Pokemon_search_bar) to quickly find Pokémon by name.
 - [Detail screen](ca://s?q=Pokemon_detail_screen) including:
@@ -18,43 +38,42 @@ Built with **Clean Architecture + BLoC + getIt**.
 
 ---
 
-## 🛠️ Technologies
-- Flutter (stable)
-- Dart
-- flutter_bloc (BLoC pattern)
-- get_it (dependency injection)
-- http or dio (network client)
-- json_serializable + build_runner (model codegen)
-- equatable (value comparisons)
+## Key Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| `flutter_bloc` | State management |
+| `dio` + `retrofit` | HTTP client & API integration |
+| `auto_route` | Type-safe navigation |
+| `get_it` | Dependency injection |
+| `dartz` | Functional programming (Either) |
+| `equatable` | Value equality |
 
 ---
 
-## 📂 Project structure
+## Project structure
 lib/
-├── core/
-│    ├── utils/        # Common functions (e.g., typeColor)
-│    ├── error/        # Error handling
-│    └── network/      # HTTP configuration
-│
-├── features/
-│    └── pokedex/
-│         ├── data/        # models, repositories, datasources
-│         ├── domain/      # entities, usecases, interfaces
-│         └── presentation/
-│              ├── bloc/   # BLoC, states, events
-│              ├── screens # Screens (e.g., DetailScreen)
-│              └── widgets # Reusable widgets
-│
-├── injection.dart     # getIt configuration
-└── main.dart          # App entry point
-
-
----
-
-## ⚙️ Installation
-
-```bash
-git clone https://github.com/yourusername/pokedex_app.git
-cd pokedex_app
-flutter pub get
-flutter run
+ ├── core/
+ │    ├── utils/        # Common functions (e.g., typeColor)
+ │    ├── error/        # Error handling
+ │    └── network/      # HTTP configuration
+ │
+ ├── features/
+ │    └── pokedex/
+ │         ├── data/
+ │         │    ├── models/        # Models for API responses
+ │         │    ├── repositories/  # Repositories implementing data logic
+ │         │    └── datasources/   # Datasources for API calls
+ │         │
+ │         ├── domain/
+ │         │    ├── entities/      # Entities (pure business objects)
+ │         │    ├── usecases/      # UseCases like GetPokemonDetail
+ │         │    └── repositories/  # Repository interfaces
+ │         │
+ │         └── presentation/
+ │              ├── bloc/          # Bloc classes, states, events
+ │              ├── screens/       # Screens (e.g., DetailScreen, ListScreen)
+ │              └── widgets/       # Reusable widgets (e.g., SearchBar)
+ │
+ ├── injection.dart     # getIt configuration
+ └── main.dart          # App entry point
