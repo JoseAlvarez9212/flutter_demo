@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_demo/features/pokedex/data/models/pokemon_detail_response.dart';
 import 'package:flutter_demo/features/pokedex/data/models/pokemon_list_response.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -18,4 +19,10 @@ abstract class PokemonApi {
   Future<PokemonListResponse> searchPokemons(
     @Query("name") String query
   );
+
+  @GET('/pokemon/{id}')
+  Future<PokemonDetailResponse> getPokemonDetail(@Path('id') int id);
+
+  // @GET('/pokemon-species/{id}')
+  // Future<PokemonDetailResponse> getPokemonSpecies(@Path('id') int id);
 }

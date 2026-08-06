@@ -68,7 +68,7 @@ class HomeState extends Equatable {
     currentOffset: pokemonList.length,
   );
 
-    HomeState toSuccessSearch(List<Pokemon> pokemonList) => HomeState(
+  HomeState toSuccessSearch(List<Pokemon> pokemonList) => HomeState(
     isLoading: false,
     isLoadingMore: false,
     pokemonList: pokemonList,

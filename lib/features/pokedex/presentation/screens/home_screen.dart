@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,9 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         appBar: AppBar(
           leading: const Icon(Icons.catching_pokemon),
-          title: const Text(
-            "Pokédex",
-          ),
+          title: const Text("Pokédex"),
         ),
         body: SafeArea(
           child: Column(
@@ -66,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // Barra de búsqueda
               Padding(
                 padding: const EdgeInsets.fromLTRB(20.0, 0, 20.0, 20.0),
-                child: SearchBarButton()
+                child: SearchBarButton(),
                 // Row(
                 //   children: [
                 //     SearchBarButton(),
@@ -87,13 +84,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: BlocBuilder<HomeBloc, HomeState>(
                       builder: (context, state) {
                         if (state.isLoading) {
-                          return const Center(child: CircularProgressIndicator());
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
                         }
-                        if( state.isSuccess ) {
+                        if (state.isSuccess) {
                           return GridView.builder(
                             controller: _scrollController,
-                            shrinkWrap: true, 
-                            physics: const AlwaysScrollableScrollPhysics(),                            
+                            shrinkWrap: true,
+                            physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.all(8),
                             gridDelegate:
                                 const SliverGridDelegateWithFixedCrossAxisCount(
@@ -109,18 +108,25 @@ class _HomeScreenState extends State<HomeScreen> {
                               if (index >= state.pokemonList!.length) {
                                 return const Padding(
                                   padding: EdgeInsets.all(16.0),
-                                  child: Center(child: CircularProgressIndicator()),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
                                 );
                               }
-                                  
+
                               final pokemon = state.pokemonList![index];
-                              return PokemonCard(
-                                id: pokemon.id.toString(),
-                                name: pokemon.name,
-                                imagenUrl: pokemon.imageUrl,
+                              return InkWell(
+                                onTap: () {
+                                  context.router.push(DetailRoute(pokemonId: pokemon.id));
+                                },
+                                child: PokemonCard(
+                                  id: pokemon.id.toString(),
+                                  name: pokemon.name,
+                                  imagenUrl: pokemon.imageUrl,
+                                ),
                               );
                             },
-                          ); 
+                          );
                         }
                         return const Center(child: Text('No Pokémon found'));
                       },
@@ -157,7 +163,6 @@ class PokemonCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          //Image.network(imagenUrl, height: 100, fit: BoxFit.contain),
           SizedBox(
             height: 100,
             width: double.infinity,
@@ -168,9 +173,7 @@ class PokemonCard extends StatelessWidget {
                 if (loadingProgress == null) {
                   return child;
                 }
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
+                return const Center(child: CircularProgressIndicator());
               },
               errorBuilder: (context, error, stackTrace) {
                 return const Icon(Icons.error, color: Colors.red);
@@ -206,7 +209,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
-        context.router.push(const DetailRoute());
+        //context.router.push(const DetailRoute());
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.white,
@@ -225,7 +228,7 @@ class CustomButton extends StatelessWidget {
   }
 }
 
-class SearchBarButton extends StatefulWidget  {
+class SearchBarButton extends StatefulWidget {
   const SearchBarButton({super.key});
 
   @override
@@ -239,7 +242,7 @@ class _SearchBarButtonState extends State<SearchBarButton> {
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
 
-    _debounce = Timer(const Duration(seconds: 3), () {
+    _debounce = Timer(const Duration(seconds: 2), () {
       if (query.isEmpty) {
         context.read<HomeBloc>().add(const LoadPokemonList());
         return;

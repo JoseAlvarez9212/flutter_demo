@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_demo/core/error/failures.dart';
 import 'package:flutter_demo/features/pokedex/data/datasources/pokemon_api.dart';
 import 'package:flutter_demo/features/pokedex/domain/entities/pokemon.dart';
+import 'package:flutter_demo/features/pokedex/domain/entities/pokemon_datail.dart';
 import 'package:flutter_demo/features/pokedex/domain/repositories/pokemon_repository.dart';
 
 class PokemonRepositoryImpl implements PokemonRepository {
@@ -40,15 +41,25 @@ class PokemonRepositoryImpl implements PokemonRepository {
     }
   }
 
-  // @override
-  // Future<Pokemon> getPokemonById(int id) async {
-  //   final response = await _pokemonApi.getPokemonById(id);
-  //   return response.toEntity();
-  // }
-
-  // @override
-  // Future<List<Pokemon>> searchPokemons(String query) async {
-  //   final response = await _pokemonApi.searchPokemons(query);
-  //   return response.results.map((result) => result.toEntity()).toList();
-  //}
+  @override
+  Future<Either<Failure, PokemonDetail>> getPokemonDetail(int id) async {
+    try {
+      final response = await _pokemonApi.getPokemonDetail(id);
+      return Right(response.toEntity());
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout) {
+        return const Left(NetworkFailure('Connection timeout'));
+      }
+      if (e.response?.statusCode == 404) {
+        return const Left(ServerFailure('Pokémon not found'));
+      }
+      if (e.response?.statusCode != null && e.response!.statusCode! >= 500) {
+        return const Left(ServerFailure('Server error'));
+      }
+      return Left(ServerFailure(e.message ?? 'Unknown error'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }
