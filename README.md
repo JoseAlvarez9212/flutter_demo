@@ -52,6 +52,7 @@ flutter run
 ---
 
 ## Project structure
+```
 lib/
  ├── core/
  │    ├── utils/        # Common functions (e.g., typeColor)
@@ -77,3 +78,4 @@ lib/
  │
  ├── injection.dart     # getIt configuration
  └── main.dart          # App entry point
+ ```
