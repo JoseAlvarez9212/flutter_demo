@@ -113,10 +113,13 @@ class DetailScreen extends StatelessWidget {
                     const SizedBox(height: 20),
 
                     // Descripción
-                    const Text(
-                      "There is a plant seed on its back right from the day this Pokémon is born. The seed slowly grows larger.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: Colors.black87),
+                    Text(
+                      "About",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: typeColor(pokemon.types.first),
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -128,7 +131,7 @@ class DetailScreen extends StatelessWidget {
                         _infoCard("Height", "${pokemon.height/10} m"),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 30),
 
                     // Habilidades
                     Column(
@@ -140,6 +143,7 @@ class DetailScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
+                              color: typeColor(pokemon.types.first),
                             ),
                           ),
                         ),
@@ -157,17 +161,20 @@ class DetailScreen extends StatelessWidget {
                         )
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 30),
 
                     // Stats
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Base Stats",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                        Center(
+                          child: Text(
+                            "Base Stats",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: typeColor(pokemon.types.first),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 8),
