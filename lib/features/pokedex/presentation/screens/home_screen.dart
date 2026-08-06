@@ -221,7 +221,7 @@ class CustomButton extends StatelessWidget {
         style: TextStyle(
           color: Colors.red,
           fontWeight: FontWeight.bold,
-          fontSize: 21,
+          fontSize: 20,
         ),
       ),
     );
