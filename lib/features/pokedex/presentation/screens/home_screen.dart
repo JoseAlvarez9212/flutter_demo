@@ -242,7 +242,7 @@ class _SearchBarButtonState extends State<SearchBarButton> {
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
 
-    _debounce = Timer(const Duration(seconds: 2), () {
+    _debounce = Timer(const Duration(seconds: 1), () {
       if (query.isEmpty) {
         context.read<HomeBloc>().add(const LoadPokemonList());
         return;
