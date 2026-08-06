@@ -48,6 +48,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return currentScroll >= (maxScroll * 0.9);
   }
 
+  //Prueba para CI/CD
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
