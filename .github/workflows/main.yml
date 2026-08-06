@@ -2,10 +2,12 @@ name: Flutter CI/CD
 
 on:
   push:
+    branches:
       - main
       - features/heb-test
       - bugs/fix_bugs_pokemon
   pull_request:
+    branches:
       - main
       - features/heb-test
 
