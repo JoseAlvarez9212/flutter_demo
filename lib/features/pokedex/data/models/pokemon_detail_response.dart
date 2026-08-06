@@ -12,6 +12,7 @@ class PokemonDetailResponse {
   final List<TypeSlot> types;
   final List<AbilitySlot> abilities;
   final Sprites sprites;
+  final List<StatSlot> stats;
 
   PokemonDetailResponse({
     required this.id,
@@ -20,7 +21,8 @@ class PokemonDetailResponse {
     required this.weight,
     required this.types,
     required this.abilities,
-    required this.sprites,
+    required this.sprites, 
+    required this.stats,
   });
 
   factory PokemonDetailResponse.fromJson(Map<String, dynamic> json) =>
@@ -36,7 +38,10 @@ class PokemonDetailResponse {
       height: height,
       weight: weight,
       types: types.map((t) => t.type.name).toList(),
-      abilities: abilities.map((a) => a.ability.name).toList(),
+      abilities: abilities.map((a) => a.ability.name).toList(), 
+      stats: Map.fromEntries(
+        stats.map((s) => MapEntry(s.stat.name, s.baseStat)),
+      ),
     );
   }
 }
@@ -91,4 +96,23 @@ class Sprites {
       _$SpritesFromJson(json);
 
   Map<String, dynamic> toJson() => _$SpritesToJson(this);
+}
+
+@JsonSerializable()
+class StatSlot {
+  @JsonKey(name: 'base_stat')
+  final int baseStat;
+  final int effort;
+  final NamedResource stat;
+
+  StatSlot({
+    required this.baseStat,
+    required this.effort,
+    required this.stat,
+  });
+
+  factory StatSlot.fromJson(Map<String, dynamic> json) =>
+      _$StatSlotFromJson(json);
+
+  Map<String, dynamic> toJson() => _$StatSlotToJson(this);
 }

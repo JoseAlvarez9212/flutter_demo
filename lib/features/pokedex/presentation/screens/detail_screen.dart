@@ -171,12 +171,11 @@ class DetailScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        _statRow("HP", 49),
-                        _statRow("ATK", 49),
-                        _statRow("DEF", 49),
-                        _statRow("SATK", 65),
-                        _statRow("SDEF", 65),
-                        _statRow("SPD", 45),
+                        ...pokemon.stats.entries.map((entry){
+                          final statName = entry.key.toUpperCase();
+                          final statValue = entry.value; 
+                          return _statRow(statName, statValue, typeColor(pokemon.types.first));  
+                        }),
                       ],
                     ),
                   ],
@@ -221,17 +220,17 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _statRow(String label, int value) {
+  Widget _statRow(String label, int value, Color color) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          SizedBox(width: 60, child: Text(label)),
+          SizedBox(width: 100, child: Text(label, style: const TextStyle(fontSize: 11))),
           Expanded(
             child: LinearProgressIndicator(
               value: value / 100,
               backgroundColor: Colors.grey.shade300,
-              color: Colors.green.shade700,
+              color: color,
             ),
           ),
           const SizedBox(width: 8),

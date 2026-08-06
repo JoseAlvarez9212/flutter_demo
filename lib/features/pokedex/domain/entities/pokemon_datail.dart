@@ -8,6 +8,7 @@ class PokemonDetail extends Equatable {
   final int weight;
   final List<String> types;
   final List<String> abilities;
+  final Map<String, int> stats;
 
   const PokemonDetail({
     required this.id,
@@ -16,7 +17,8 @@ class PokemonDetail extends Equatable {
     required this.height,
     required this.weight,
     required this.types,
-    required this.abilities,
+    required this.abilities, 
+    required this.stats,
   });
 
   @override
